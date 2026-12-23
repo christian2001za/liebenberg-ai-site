@@ -1,0 +1,111 @@
+---
+/**
+ * Aanvraagloop voor de hero, 10 seconden. Opbouw, stijl en timing volgen ProductLoop.astro:
+ * nieuwe aanvraag verschijnt (Nieuw), het systeem leest het bericht (Leest), datum, plaats en
+ * voorraad verschijnen na elkaar, de offerte staat klaar, status wordt "Naar jou", de regel en
+ * de knoppen verschijnen, paneel dimt, opnieuw.
+ * Start meteen. Bij prefers-reduced-motion staat de eindtoestand er.
+ * De HTML is de eindtoestand, zodat de pagina zonder JS ook klopt. De loop verbergt alleen met
+ * opacity, zodat de hoogte van het paneel gelijk blijft.
+ */
+import Icon from "./Icon.astro";
+import Stage from "./Stage.astro";
+---
+<div class="aanvraag-loop" data-aanvraag-loop>
+  <Stage painting="lucht" class="hero-stage">
+    <div class="app">
+      <div class="app-bar"><b><Icon name="melding" />Aanvragen</b><span class="label">Voorbeeld · verhuurbedrijf</span></div>
+      <div class="app-grid">
+        <div class="app-list">
+          <table class="t">
+            <thead><tr><th>Aanvraag</th><th>Wat</th><th class="via">Via</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr class="sel loop-row" data-l="row"><td class="id">#1048</td><td>Tent, 80 personen</td><td class="via">WhatsApp</td><td><span class="status warn" data-l="status">Naar jou</span></td></tr>
+              <tr><td class="id">#1047</td><td>Podium, 6&nbsp;×&nbsp;4 meter</td><td class="via">Mail</td><td><span class="status ok">Ingepland</span></td></tr>
+              <tr><td class="id">#1046</td><td>120 stoelen en 15 tafels</td><td class="via">Website</td><td><span class="status ok">Offerte klaar</span></td></tr>
+              <tr><td class="id">#1045</td><td>Tent, 40 personen</td><td class="via">Telefoon</td><td><span class="status ok">Ingepland</span></td></tr>
+              <tr><td class="id">#1044</td><td>Geluidsset</td><td class="via">Mail</td><td><span class="status ok">Gefactureerd</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="app-detail loop-detail" data-l="detail">
+          <p class="title">Aanvraag #1048 · WhatsApp</p>
+          <p class="bericht">"Hoi, wij zoeken voor zaterdag 12 juni een tent voor ongeveer 80 personen in Hoorn. Kan dat?"</p>
+          <dl class="kv">
+            <dt>Datum</dt><dd class="loop-fade" data-l="datum">za 12 juni</dd>
+            <dt>Plaats</dt><dd class="loop-fade" data-l="plaats">Hoorn</dd>
+            <dt>Voorraad</dt><dd class="loop-fade" data-l="voorraad">tent is vrij</dd>
+            <dt>Offerte</dt><dd class="loop-fade" data-l="offerte">concept klaar</dd>
+          </dl>
+          <div class="slot loop-fade" data-l="actions">
+            <p class="regel">Het systeem maakt het concept. Jij beslist.</p>
+            <div class="row" aria-hidden="true">
+              <span class="btn btn-primary btn-sm">Bekijk offerte</span>
+              <span class="btn btn-secondary btn-sm">Stel een vraag</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Stage>
+</div>
+
+<style>
+  .bericht { font-size: 14px; line-height: 1.5; padding: 12px; border-radius: var(--r-1); background: var(--surface); color: var(--fg); }
+  .slot { display: grid; gap: 12px; }
+  .regel { font-size: 13.5px; color: var(--fg-2); }
+  /* Smal scherm: zonder de kolom Via past de status in beeld. Het kanaal staat in het detailpaneel. */
+  @media (max-width: 520px) {
+    table.t { min-width: 0; font-size: 13px; }
+    table.t th, table.t td { padding-inline: 10px; }
+    table.t td { white-space: normal; }
+    .via { display: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-aanvraag-loop]").forEach((root) => {
+    const $ = (k: string) => root.querySelector<HTMLElement>(`[data-l="${k}"]`)!;
+    const row = $("row"), status = $("status"), detail = $("detail");
+    const datum = $("datum"), plaats = $("plaats"), voorraad = $("voorraad");
+    const offerte = $("offerte"), actions = $("actions");
+    const stappen = [datum, plaats, voorraad, offerte, actions];
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let timers: number[] = [];
+
+    const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
+    const stop = () => { timers.forEach(clearTimeout); timers = []; };
+    const show = (el: HTMLElement) => el.classList.remove("hide");
+    const setStatus = (cls: string, txt: string) => { status.className = "status" + (cls ? " " + cls : ""); status.textContent = txt; };
+
+    function finalState() {
+      stop();
+      stappen.forEach(show);
+      setStatus("warn", "Naar jou");
+      row.classList.remove("off"); detail.classList.remove("dim");
+    }
+
+    function cycle() {
+      stop();
+      stappen.forEach((el) => el.classList.add("hide"));
+      setStatus("", "Nieuw");
+      row.classList.add("off"); detail.classList.remove("dim");
+      at(300, () => row.classList.remove("off"));
+      at(1500, () => setStatus("busy", "Leest"));
+      at(2100, () => show(datum));
+      at(2700, () => show(plaats));
+      at(3300, () => show(voorraad));
+      at(4000, () => show(offerte));
+      at(4300, () => setStatus("warn", "Naar jou"));
+      at(4800, () => show(actions));
+      at(9400, () => { detail.classList.add("dim"); row.classList.add("off"); });
+      at(10000, cycle);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) finalState(); else if (!reduce) cycle();
+    });
+    if (reduce) finalState(); else cycle();
+  });
+</script>
