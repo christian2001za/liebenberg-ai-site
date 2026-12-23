@@ -32,6 +32,8 @@ Voor ondernemers die willen groeien, maar nog veel met de hand doen. Denk aan kl
 
 > *Gewijzigd (23 dec):* de regel "Live: Meldpunt Aziatische Hoornaar" boven de kop vervalt.
 
+> Indeling: op brede schermen (vanaf 1200 px) staat de kop links, met tekst en knoppen rechts. Daaronder staat alles onder elkaar.
+
 ### Voorbeeld in de hero (`AanvraagLoop.astro`)
 
 **Balk:** Aanvragen · Voorbeeld · verhuurbedrijf

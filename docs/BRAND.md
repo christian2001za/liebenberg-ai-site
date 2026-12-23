@@ -72,7 +72,7 @@ Geen bergen of bossen in beeld (met een berglogo leest dat als Norde). Geen gege
 
 | Rol | Grootte / regelhoogte | Letterafstand |
 |---|---|---|
-| Display (hero) | 64–68 / 1.02 | −3.5% tot −3.8% |
+| Display (hero) | 56 / 1.06, mobiel 38 | −3.8% |
 | H1 | 44 / 1.06 | −3% |
 | H2 | 28 / 1.15 | −2% |
 | H3 | 20 / 1.3 | −1.2% |
