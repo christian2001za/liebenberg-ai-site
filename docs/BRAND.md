@@ -72,7 +72,7 @@ Geen bergen of bossen in beeld (met een berglogo leest dat als Norde). Geen gege
 
 | Rol | Grootte / regelhoogte | Letterafstand |
 |---|---|---|
-| Display (hero) | 64–68 / 1.02 | −3.5% tot −3.8% |
+| Display (hero) | 56 / 1.06, mobiel 38 | −3.8% |
 | H1 | 44 / 1.06 | −3% |
 | H2 | 28 / 1.15 | −2% |
 | H3 | 20 / 1.3 | −1.2% |
@@ -137,7 +137,7 @@ Eigen set in `src/assets/huisstijl/icons/`: melding, lezen, maken, koppeling, co
 ## 6. Beweging
 
 1. **De pagina staat stil.** Geen scroll-reveals, geen parallax, geen inzoomende foto's, geen tellers. Alles is zichtbaar bij het laden.
-2. **Het product beweegt.** Eén productloop van 10 seconden in de hero (zie `stijlpagina-gedrag.js`): nieuwe melding verschijnt (Nieuw), systeem leest foto 1 en 2 (Leest, pulserende stip), meter vult in 2,2 s tot 64% en stopt vóór de drempel van 85%, status wordt Naar jou, reden en knoppen verschijnen, paneel dimt, opnieuw. Start meteen, met een pauzeknop.
+2. **Het product beweegt.** Eén productloop van 10 seconden in de hero (`AanvraagLoop.astro`): nieuwe aanvraag verschijnt met het bericht (Nieuw), systeem leest (Leest, pulserende stip), datum, plaats en voorraad verschijnen na elkaar, de offerte staat als concept klaar, status wordt Naar jou, de regel "Het systeem maakt het concept. Jij beslist." en de knoppen verschijnen, paneel dimt, opnieuw. Start meteen, met een pauzeknop.
 3. **Cijfers staan er meteen.** Optellen vanaf 0 laat zoekmachines en previews "0+" lezen.
 4. **Data mag zich tekenen.** Een grafiek met echte data bouwt zich één keer op als hij in beeld komt.
 5. **Reacties zijn kort.** `--dur-1` 160 ms (hover, focus), `--dur-2` 280 ms (statuswissels), `--dur-3` 2200 ms (meters, grafieken). Eén curve: `--ease: cubic-bezier(.2,.7,.2,1)`.
@@ -157,8 +157,8 @@ Echte mensen, echte plekken, daglicht. Gebruik het portret (`src/assets/Liebenbe
 - **Ik-vorm** voor het bedrijf, **je/jij** naar de lezer. Klantcitaten blijven zoals ze zijn.
 - **Omvang-regel:** verzin nooit een team ("ons team", "onze engineers"), maar zeg ook nergens dat het één persoon is ("solo", "in mijn eentje", "eenmanszaak").
 - **Concrete woorden uit de wereld van de klant:** melding, aanvraag, werkbon, planning, offerte, WhatsApp, magazijn, busje. Geen systeemtaal ("ongestructureerde input", "redeneerstap", "end-to-end").
-- **Open op capaciteit en groei, niet op uren besparen.** "Meer klussen aannemen zonder er iemand bij te zetten."
-- **Bewijs boven belofte:** echte cijfers (3.500+ accounts, 35.000+ meldingen, #1 organisch op de kernzoekterm), echte cases.
+- **Open op capaciteit en groei, niet op uren besparen.** "Meer opdrachten aannemen zonder er iemand bij te zetten."
+- **Bewijs boven belofte:** echte cijfers (4.000+ accounts, 40.000+ meldingen, #1 organisch op de kernzoekterm), echte cases.
 - **Geen prijzen** op de site: geen bedragen, geen "vanaf", geen bandbreedtes. Wel hoe de prijs tot stand komt (vaste prijs per fase, vooraf bekend).
 
 **Woorden**

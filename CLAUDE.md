@@ -12,7 +12,7 @@ Astro-site (static, Vercel) van Liebenberg AI. Alle pagina's gebruiken `src/layo
 ## Vaste regels
 
 - Ik-vorm, geen verzonnen team, geen prijzen op de site.
-- Cijfers Hoornaar: 3.500+ accounts, 35.000+ meldingen, #1 organisch op de kernzoekterm (stand okt 2026).
+- Cijfers Hoornaar: 4.000+ accounts, 40.000+ meldingen, #1 organisch op de kernzoekterm (stand nov 2026).
 - De FAQ staat dubbel in `src/pages/index.astro` (het `faqItems`-schema en de sectie): altijd allebei aanpassen.
 - De vault van Christian (`~/Developer/Second Brain`) is de bron voor feiten en beslissingen. Alleen lezen.
 - Niet naar `main` pushen of mergen zonder akkoord van Christian.
