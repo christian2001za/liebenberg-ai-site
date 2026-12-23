@@ -4,7 +4,7 @@
  * nieuwe aanvraag verschijnt (Nieuw), het systeem leest het bericht (Leest), datum, plaats en
  * voorraad verschijnen na elkaar, de offerte staat klaar, status wordt "Naar jou", de regel en
  * de knoppen verschijnen, paneel dimt, opnieuw.
- * Start meteen. Bij prefers-reduced-motion staat de eindtoestand er.
+ * Start meteen, met een pauzeknop: die stopt de loop en toont de eindtoestand. Bij prefers-reduced-motion staat de eindtoestand er.
  * De HTML is de eindtoestand, zodat de pagina zonder JS ook klopt. De loop verbergt alleen met
  * opacity, zodat de hoogte van het paneel gelijk blijft.
  */
@@ -48,9 +48,17 @@ import Stage from "./Stage.astro";
       </div>
     </div>
   </Stage>
+  <button type="button" class="pauze" data-l="pauze" hidden>Pauzeer voorbeeld</button>
 </div>
 
 <style>
+  .aanvraag-loop { position: relative; }
+  /* Onder het schilderij, in de bestaande witruimte: de knop verschuift niets als JavaScript hem toont. */
+  .pauze {
+    position: absolute; top: 100%; right: 0; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer;
+    font: 400 12px/1.4 var(--font-mono); letter-spacing: .02em; color: var(--muted); transition: color var(--dur-1) var(--ease);
+  }
+  .pauze:hover { color: var(--fg); }
   .bericht { font-size: 14px; line-height: 1.5; padding: 12px; border-radius: var(--r-1); background: var(--surface); color: var(--fg); }
   .slot { display: grid; gap: 12px; }
   .regel { font-size: 13.5px; color: var(--fg-2); }
@@ -68,11 +76,12 @@ import Stage from "./Stage.astro";
     const $ = (k: string) => root.querySelector<HTMLElement>(`[data-l="${k}"]`)!;
     const row = $("row"), status = $("status"), detail = $("detail");
     const datum = $("datum"), plaats = $("plaats"), voorraad = $("voorraad");
-    const offerte = $("offerte"), actions = $("actions");
+    const offerte = $("offerte"), actions = $("actions"), pauze = $("pauze");
     const stappen = [datum, plaats, voorraad, offerte, actions];
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let timers: number[] = [];
+    let gepauzeerd = false;
 
     const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
     const stop = () => { timers.forEach(clearTimeout); timers = []; };
@@ -104,8 +113,13 @@ import Stage from "./Stage.astro";
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) finalState(); else if (!reduce) cycle();
+      if (document.hidden) finalState(); else if (!reduce && !gepauzeerd) cycle();
     });
-    if (reduce) finalState(); else cycle();
+    pauze.addEventListener("click", () => {
+      gepauzeerd = !gepauzeerd;
+      pauze.textContent = gepauzeerd ? "Speel voorbeeld af" : "Pauzeer voorbeeld";
+      if (gepauzeerd) finalState(); else cycle();
+    });
+    if (reduce) finalState(); else { pauze.hidden = false; cycle(); }
   });
 </script>

@@ -18,7 +18,7 @@
 
 **Title-tag:** Liebenberg AI | Software waarmee je meer opdrachten binnenhaalt en aankunt *(ook de standaard in `BrandLayout.astro`)*
 
-**Meta-description (alleen in `index.astro`):**
+**Meta-description (ook de standaard in `BrandLayout.astro`):**
 Ik bouw software voor ondernemers die willen groeien, maar nog veel met de hand doen. Eerst een werkende demo op je eigen proces, met een vaste prijs vooraf.
 
 ## 1. Hero
@@ -54,7 +54,7 @@ Voor ondernemers die willen groeien, maar nog veel met de hand doen. Denk aan kl
 
 **Knoppen (alleen beeld):** Bekijk offerte · Stel een vraag
 
-> Verloop, 10 seconden: Nieuw → Leest (datum, plaats, voorraad na elkaar) → concept klaar, Naar jou → regel en knoppen → opnieuw. Geen bedragen. Op smalle schermen (tot 520 px) valt de kolom Via weg, zodat de status in beeld blijft.
+> Verloop, 10 seconden: Nieuw → Leest (datum, plaats, voorraad na elkaar) → concept klaar, Naar jou → regel en knoppen → opnieuw. Onder het beeld staat een pauzeknop ("Pauzeer voorbeeld" / "Speel voorbeeld af"). Geen bedragen. Op smalle schermen (tot 520 px) valt de kolom Via weg, zodat de status in beeld blijft.
 
 ### Bewijsstrook
 
@@ -131,7 +131,7 @@ Bestellingen, dossiers, bezorging en facturatie in één systeem, omdat geen pak
 Een aanvraag via WhatsApp met drie foto's. Een offerte die per klant anders is. Gewone software liep daar vast, want er moest iemand lezen en beslissen. Mijn software neemt dat werk over. Je ziet wat het systeem zelf besliste en wat het aan jou laat.
 
 **Nieuwe klanten vinden**
-Het systeem zoekt op het web en in openbare bronnen wie bij je past. Jij bepaalt wie je benadert.
+Het systeem zoekt op het web en in openbare bronnen wie bij je past. Jij bepaalt je ideale klantprofiel.
 
 **Aanvragen die alle kanten op binnenkomen**
 Mail, WhatsApp, foto's, een voicememo. Het systeem leest ze en zet alles klaar in één scherm.
@@ -238,7 +238,7 @@ De demo zie je binnen ongeveer een week na de werksessie. Daarna levert elke fas
 
 ## 10. Footer
 
-**Regel:** Maatwerk AI-software voor bedrijven waar het werk groeit. Gebouwd in Amsterdam.
+**Regel:** Gebouwd in Amsterdam.
 
 > *Was:* "Maatwerk software, gedreven door AI. Wiskundig onderbouwd en klaar voor productie." Die zin kan op elke AI-site staan.
 

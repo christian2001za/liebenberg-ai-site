@@ -58,6 +58,12 @@
   .site-nav nav { display: none; }
   .site-nav .logo { width: 156px; }
 }
+/* Heel smalle schermen: logo en knop passen samen in de balk */
+@media (max-width: 359.98px) {
+  .site-nav .wrap { gap: 8px; }
+  .site-nav .logo { width: 112px; }
+  .site-nav .btn-sm { padding-inline: 10px; font-size: 13px; }
+}
 
 /* ---------- Logo ---------- */
 .logo { display: block; color: var(--brand); }
