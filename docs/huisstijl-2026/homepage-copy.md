@@ -56,7 +56,7 @@ Voor ondernemers die willen groeien, maar nog veel met de hand doen. Denk aan kl
 
 **Knoppen (alleen beeld):** Bekijk offerte · Stel een vraag
 
-> Verloop, 10 seconden: Nieuw → Leest (datum, plaats, voorraad na elkaar) → concept klaar, Naar jou → regel en knoppen → opnieuw. Onder het beeld staat een pauzeknop ("Pauzeer voorbeeld" / "Speel voorbeeld af"). Geen bedragen. Op smalle schermen (tot 640 px, en van 901 tot 1100 px) valt de kolom Via weg, zodat de status in beeld blijft.
+> Verloop, 10 seconden: Nieuw → Leest (datum, plaats, voorraad na elkaar) → concept klaar, Naar jou → regel en knoppen → opnieuw. Onder het beeld staat een pauzeknop ("Pauzeer voorbeeld" / "Speel voorbeeld af"). Geen bedragen. Op smalle schermen (tot 640 px, en van 901 tot 1100 px) valt de kolom Via weg, zodat de status in beeld blijft. Tot 640 px toont het voorbeeld alleen de eerste drie rijen en geen knoppen, zodat het op één telefoonscherm past.
 
 ### Bewijsstrook
 

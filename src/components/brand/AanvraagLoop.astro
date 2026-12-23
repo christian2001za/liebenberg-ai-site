@@ -77,6 +77,20 @@ import Stage from "./Stage.astro";
     table.t th, table.t td { padding-inline: 10px; }
     table.t td { white-space: normal; }
     .via { display: none; }
+    /* Korter, zodat lijst en details samen op één telefoonscherm passen. */
+    tbody tr:nth-child(n+4) { display: none; }
+    tbody tr:nth-child(3) td { border-bottom: 0; }
+    .app-bar { padding-block: 10px; row-gap: 2px; }
+    table.t th { padding-block: 10px; }
+    table.t td { padding-block: 8px; line-height: 1.4; }
+    .app-detail { padding: 16px; gap: 12px; }
+    .bericht { font-size: 13.5px; padding: 10px; }
+    .kv { row-gap: 4px; }
+    .slot .row { display: none; }
+  }
+  @media (max-width: 359.98px) {
+    table.t th, table.t td { padding-inline: 5px; }
+    table.t th { font-size: 11px; }
   }
 </style>
 
